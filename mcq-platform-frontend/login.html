@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Portal - Login & Register | AI MCQ Platform</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-gradient: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #0f172a 100%);
+            --panel-bg: rgba(30, 41, 59, 0.75);
+            --panel-border: rgba(255, 255, 255, 0.1);
+            --primary-gradient: linear-gradient(135deg, #3b82f6 0%, #10b981 100%);
+            --primary-blue: #3b82f6;
+            --accent-green: #10b981;
+            --accent-purple: #8b5cf6;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --card-bg: rgba(15, 23, 42, 0.65);
+            --input-bg: rgba(15, 23, 42, 0.7);
+            --input-border: rgba(255, 255, 255, 0.15);
+            --error-red: #ef4444;
+            --success-green: #10b981;
+            --shadow-glow: 0 15px 40px -10px rgba(59, 130, 246, 0.3);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background: var(--bg-gradient);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 24px 16px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Ambient background glow elements */
+        .ambient-glow {
+            position: absolute;
+            width: 450px;
+            height: 450px;
+            border-radius: 50%;
+            filter: blur(120px);
+            opacity: 0.18;
+            pointer-events: none;
+            z-index: 0;
+        }
+        .glow-1 {
+            top: 5%;
+            left: 10%;
+            background: #3b82f6;
+        }
+        .glow-2 {
+            bottom: 5%;
+            right: 10%;
+            background: #10b981;
+        }
+
+        /* Container Card */
+        .auth-container {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 480px;
+            background: var(--panel-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--panel-border);
+            border-radius: 28px;
+            padding: 40px 36px;
+            box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.6), var(--shadow-glow);
+            animation: slideUp 0.4s ease-out forwards;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Brand Header */
+        .auth-brand {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            margin-bottom: 28px;
+        }
+
+        .brand-icon {
+            width: 58px;
+            height: 58px;
+            border-radius: 18px;
+            background: var(--primary-gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            margin-bottom: 14px;
+            box-shadow: 0 8px 24px rgba(16, 185, 129, 0.35);
+        }
+
+        .brand-title {
+            font-size: 1.6rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            color: #ffffff;
+            margin-bottom: 6px;
+        }
+
+        .brand-subtitle {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            max-width: 320px;
+        }
+
+        /* Tab Switcher */
+        .tab-group {
+            display: flex;
+            background: rgba(15, 23, 42, 0.7);
+            border: 1px solid var(--panel-border);
+            border-radius: 14px;
+            padding: 4px;
+            margin-bottom: 28px;
+            position: relative;
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 10px 16px;
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            font-size: 0.925rem;
+            font-weight: 600;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            text-align: center;
+        }
+
+        .tab-btn.active {
+            background: var(--primary-blue);
+            color: #ffffff;
+            box-shadow: 0 4px 14px rgba(59, 130, 246, 0.4);
+        }
+
+        .tab-btn:hover:not(.active) {
+            color: var(--text-main);
+        }
+
+        /* Alert Box */
+        .alert-banner {
+            display: none;
+            padding: 12px 16px;
+            border-radius: 12px;
+            font-size: 0.875rem;
+            margin-bottom: 20px;
+            line-height: 1.4;
+            animation: fadeIn 0.25s ease;
+        }
+
+        .alert-error {
+            background: rgba(239, 68, 68, 0.15);
+            border: 1px solid rgba(239, 68, 68, 0.35);
+            color: #fca5a5;
+        }
+
+        .alert-success {
+            background: rgba(16, 185, 129, 0.15);
+            border: 1px solid rgba(16, 185, 129, 0.35);
+            color: #6ee7b7;
+        }
+
+        /* Forms */
+        .form-view {
+            display: none;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .form-view.active {
+            display: flex;
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            position: relative;
+        }
+
+        .field label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #e2e8f0;
+            letter-spacing: 0.01em;
+        }
+
+        .hint {
+            font-size: 0.775rem;
+            color: var(--text-muted);
+        }
+
+        .input-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 12px 16px;
+            background: var(--input-bg);
+            border: 1px solid var(--input-border);
+            border-radius: 12px;
+            color: var(--text-main);
+            font-size: 0.95rem;
+            outline: none;
+            transition: all 0.2s ease;
+        }
+
+        .form-input:focus {
+            border-color: var(--primary-blue);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.25);
+            background: rgba(15, 23, 42, 0.85);
+        }
+
+        /* Modern validation state */
+        .form-input:user-invalid {
+            border-color: var(--error-red);
+            background: rgba(239, 68, 68, 0.08);
+        }
+
+        .form-input:user-valid:not(:placeholder-shown) {
+            border-color: var(--success-green);
+        }
+
+        .field-error {
+            display: none;
+            font-size: 0.775rem;
+            color: #f87171;
+            margin-top: 2px;
+        }
+
+        .form-input:user-invalid + .field-error {
+            display: block;
+        }
+
+        .toggle-pwd {
+            position: absolute;
+            right: 12px;
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            cursor: pointer;
+            padding: 4px;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: color 0.2s;
+        }
+
+        .toggle-pwd:hover {
+            color: var(--text-main);
+        }
+
+        /* Submit Button */
+        .submit-btn {
+            margin-top: 8px;
+            padding: 14px;
+            border: none;
+            border-radius: 12px;
+            background: var(--primary-gradient);
+            color: #ffffff;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            box-shadow: 0 4px 18px rgba(16, 185, 129, 0.35);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 24px rgba(16, 185, 129, 0.45);
+        }
+
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+
+        .submit-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* Spinner inside button */
+        .btn-spinner {
+            display: none;
+            width: 18px;
+            height: 18px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-top: 2px solid #ffffff;
+            border-radius: 50%;
+            animation: spin 0.7s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Demo Quick Login */
+        .demo-bar {
+            margin-top: 22px;
+            padding-top: 20px;
+            border-top: 1px solid var(--panel-border);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            text-align: center;
+        }
+
+        .demo-label {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .demo-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--panel-border);
+            border-radius: 10px;
+            padding: 8px 12px;
+            color: #cbd5e1;
+            font-size: 0.825rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .demo-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: #ffffff;
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+
+        /* Back to Guest / Tests link */
+        .guest-link {
+            display: block;
+            margin-top: 18px;
+            text-align: center;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .guest-link:hover {
+            color: var(--primary-blue);
+            text-decoration: underline;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+    <div class="ambient-glow glow-1"></div>
+    <div class="ambient-glow glow-2"></div>
+
+    <main class="auth-container">
+        <!-- Brand Header -->
+        <div class="auth-brand">
+            <div class="brand-icon">🎓</div>
+            <h1 class="brand-title">Student Portal</h1>
+            <p class="brand-subtitle">Access your personalized MCQ tests, review results, and track your performance analytics.</p>
+        </div>
+
+        <!-- Tab Switcher -->
+        <div class="tab-group" role="tablist">
+            <button class="tab-btn active" id="tabLogin" role="tab" aria-selected="true" onclick="switchTab('login')">Sign In</button>
+            <button class="tab-btn" id="tabRegister" role="tab" aria-selected="false" onclick="switchTab('register')">Create Account</button>
+        </div>
+
+        <!-- Alert Banner -->
+        <div id="alertBanner" class="alert-banner" role="alert"></div>
+
+        <!-- LOGIN FORM -->
+        <form id="loginForm" class="form-view active" onsubmit="handleLogin(event)" novalidate>
+            <div class="field">
+                <label for="loginIdentifier">Username or Email</label>
+                <div class="input-wrapper">
+                    <input 
+                        type="text" 
+                        id="loginIdentifier" 
+                        name="username" 
+                        class="form-input" 
+                        placeholder="e.g. alex or alex@university.edu" 
+                        autocomplete="username" 
+                        required
+                    >
+                </div>
+                <span class="field-error">Please enter your username or email.</span>
+            </div>
+
+            <div class="field">
+                <label for="loginPassword">Password</label>
+                <div class="input-wrapper">
+                    <input 
+                        type="password" 
+                        id="loginPassword" 
+                        name="password" 
+                        class="form-input" 
+                        placeholder="••••••••" 
+                        autocomplete="current-password" 
+                        required 
+                        minlength="6"
+                    >
+                    <button type="button" class="toggle-pwd" onclick="togglePassword('loginPassword', this)" aria-label="Toggle password visibility">👁️</button>
+                </div>
+                <span class="field-error">Password is required (min 6 characters).</span>
+            </div>
+
+            <button type="submit" class="submit-btn" id="loginBtn">
+                <span class="btn-text">Sign In to Dashboard</span>
+                <div class="btn-spinner" id="loginSpinner"></div>
+            </button>
+        </form>
+
+        <!-- REGISTER FORM -->
+        <form id="registerForm" class="form-view" onsubmit="handleRegister(event)" novalidate>
+            <div class="field">
+                <label for="regName">Full Name</label>
+                <div class="input-wrapper">
+                    <input 
+                        type="text" 
+                        id="regName" 
+                        name="name" 
+                        class="form-input" 
+                        placeholder="e.g. Alex Johnson" 
+                        autocomplete="name" 
+                        required
+                    >
+                </div>
+                <span class="field-error">Please provide your full name.</span>
+            </div>
+
+            <div class="field">
+                <label for="regUsername">Username</label>
+                <span class="hint">Will be shown on test results & certificates</span>
+                <div class="input-wrapper">
+                    <input 
+                        type="text" 
+                        id="regUsername" 
+                        name="username" 
+                        class="form-input" 
+                        placeholder="e.g. alexjohnson" 
+                        autocomplete="username" 
+                        pattern="^[a-zA-Z0-9_]{3,20}$" 
+                        required
+                    >
+                </div>
+                <span class="field-error">3-20 characters (letters, numbers, underscores).</span>
+            </div>
+
+            <div class="field">
+                <label for="regEmail">Email Address</label>
+                <div class="input-wrapper">
+                    <input 
+                        type="email" 
+                        id="regEmail" 
+                        name="email" 
+                        class="form-input" 
+                        placeholder="alex@university.edu" 
+                        autocomplete="email" 
+                        required
+                    >
+                </div>
+                <span class="field-error">Please provide a valid email address.</span>
+            </div>
+
+            <div class="field">
+                <label for="regPassword">Password</label>
+                <span class="hint">Must contain at least 6 characters</span>
+                <div class="input-wrapper">
+                    <input 
+                        type="password" 
+                        id="regPassword" 
+                        name="new-password" 
+                        class="form-input" 
+                        placeholder="••••••••" 
+                        autocomplete="new-password" 
+                        required 
+                        minlength="6"
+                    >
+                    <button type="button" class="toggle-pwd" onclick="togglePassword('regPassword', this)" aria-label="Toggle password visibility">👁️</button>
+                </div>
+                <span class="field-error">Password must have at least 6 characters.</span>
+            </div>
+
+            <button type="submit" class="submit-btn" id="regBtn">
+                <span class="btn-text">Create Account</span>
+                <div class="btn-spinner" id="regSpinner"></div>
+            </button>
+        </form>
+
+        <!-- Quick Demo Fill -->
+        <div class="demo-bar">
+            <span class="demo-label">Quick Testing:</span>
+            <button type="button" class="demo-btn" onclick="fillDemoStudent()">
+                ⚡ Auto-fill Demo Student (Alex Rivera)
+            </button>
+        </div>
+
+        <a href="index.html" class="guest-link">← Continue as Guest to Test Generator</a>
+    </main>
+
+    <script src="js/api.js"></script>
+    <script>
+        // Check if user is already logged in
+        document.addEventListener("DOMContentLoaded", () => {
+            const user = Auth.getUser();
+            if (user) {
+                // If redirect parameter exists, go there; otherwise go to profile
+                const params = new URLSearchParams(window.location.search);
+                const redirect = params.get('redirect') || 'profile.html';
+                showAlert(`Welcome back, ${user.name}! Redirecting...`, 'success');
+                setTimeout(() => {
+                    window.location.href = redirect;
+                }, 700);
+            }
+        });
+
+        function switchTab(tab) {
+            hideAlert();
+            const tabLogin = document.getElementById('tabLogin');
+            const tabRegister = document.getElementById('tabRegister');
+            const loginForm = document.getElementById('loginForm');
+            const registerForm = document.getElementById('registerForm');
+
+            if (tab === 'login') {
+                tabLogin.classList.add('active');
+                tabLogin.setAttribute('aria-selected', 'true');
+                tabRegister.classList.remove('active');
+                tabRegister.setAttribute('aria-selected', 'false');
+
+                loginForm.classList.add('active');
+                registerForm.classList.remove('active');
+                document.getElementById('loginIdentifier').focus();
+            } else {
+                tabRegister.classList.add('active');
+                tabRegister.setAttribute('aria-selected', 'true');
+                tabLogin.classList.remove('active');
+                tabLogin.setAttribute('aria-selected', 'false');
+
+                registerForm.classList.add('active');
+                loginForm.classList.remove('active');
+                document.getElementById('regName').focus();
+            }
+        }
+
+        function togglePassword(inputId, btn) {
+            const input = document.getElementById(inputId);
+            if (input.type === 'password') {
+                input.type = 'text';
+                btn.textContent = '🔒';
+            } else {
+                input.type = 'password';
+                btn.textContent = '👁️';
+            }
+        }
+
+        function showAlert(msg, type = 'error') {
+            const banner = document.getElementById('alertBanner');
+            banner.textContent = msg;
+            banner.className = `alert-banner alert-${type}`;
+            banner.style.display = 'block';
+        }
+
+        function hideAlert() {
+            const banner = document.getElementById('alertBanner');
+            banner.style.display = 'none';
+        }
+
+        async function handleLogin(e) {
+            e.preventDefault();
+            hideAlert();
+
+            const identifier = document.getElementById('loginIdentifier').value.trim();
+            const password = document.getElementById('loginPassword').value;
+
+            if (!identifier || !password) {
+                showAlert('Please fill in both username/email and password.');
+                return;
+            }
+
+            const btn = document.getElementById('loginBtn');
+            const spinner = document.getElementById('loginSpinner');
+            const btnText = btn.querySelector('.btn-text');
+
+            btn.disabled = true;
+            spinner.style.display = 'block';
+            btnText.style.display = 'none';
+
+            try {
+                const result = await Auth.login(identifier, password);
+                showAlert(`Success! Welcome back, ${result.name}.`, 'success');
+
+                const params = new URLSearchParams(window.location.search);
+                const redirect = params.get('redirect') || 'profile.html';
+
+                setTimeout(() => {
+                    window.location.href = redirect;
+                }, 600);
+            } catch (err) {
+                showAlert(err.message || 'Login failed. Please verify your credentials.');
+            } finally {
+                btn.disabled = false;
+                spinner.style.display = 'none';
+                btnText.style.display = 'block';
+            }
+        }
+
+        async function handleRegister(e) {
+            e.preventDefault();
+            hideAlert();
+
+            const name = document.getElementById('regName').value.trim();
+            const username = document.getElementById('regUsername').value.trim();
+            const email = document.getElementById('regEmail').value.trim();
+            const password = document.getElementById('regPassword').value;
+
+            if (!name || !username || !email || !password) {
+                showAlert('Please fill out all registration fields.');
+                return;
+            }
+
+            if (password.length < 6) {
+                showAlert('Password must be at least 6 characters.');
+                return;
+            }
+
+            const btn = document.getElementById('regBtn');
+            const spinner = document.getElementById('regSpinner');
+            const btnText = btn.querySelector('.btn-text');
+
+            btn.disabled = true;
+            spinner.style.display = 'block';
+            btnText.style.display = 'none';
+
+            try {
+                const result = await Auth.register(name, username, email, password);
+                showAlert(`Account created successfully! Welcome, ${result.name}.`, 'success');
+
+                const params = new URLSearchParams(window.location.search);
+                const redirect = params.get('redirect') || 'profile.html';
+
+                setTimeout(() => {
+                    window.location.href = redirect;
+                }, 600);
+            } catch (err) {
+                showAlert(err.message || 'Registration failed. Username or email may already be taken.');
+            } finally {
+                btn.disabled = false;
+                spinner.style.display = 'none';
+                btnText.style.display = 'block';
+            }
+        }
+
+        function fillDemoStudent() {
+            switchTab('login');
+            document.getElementById('loginIdentifier').value = 'alex';
+            document.getElementById('loginPassword').value = 'pass123';
+            
+            // Also prepare register form just in case demo account doesn't exist yet
+            document.getElementById('regName').value = 'Alex Rivera';
+            document.getElementById('regUsername').value = 'alex';
+            document.getElementById('regEmail').value = 'alex.rivera@student.edu';
+            document.getElementById('regPassword').value = 'pass123';
+
+            showAlert('Demo credentials filled! Click "Sign In", or switch to "Create Account" if first time.', 'success');
+        }
+    </script>
+</body>
+</html>

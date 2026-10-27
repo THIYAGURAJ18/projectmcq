@@ -111,6 +111,92 @@
             box-shadow: 0 0 10px var(--accent-green);
         }
 
+        .header-nav-right {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .nav-link-btn {
+            background: rgba(59, 130, 246, 0.15);
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            color: #93c5fd;
+            text-decoration: none;
+            padding: 8px 14px;
+            border-radius: 10px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s ease;
+        }
+
+        .nav-link-btn:hover {
+            background: rgba(59, 130, 246, 0.3);
+            color: #ffffff;
+            transform: translateY(-1px);
+        }
+
+        .login-nav-btn {
+            background: var(--primary-gradient);
+            color: #ffffff;
+            text-decoration: none;
+            padding: 8px 16px;
+            border-radius: 10px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+            transition: all 0.2s ease;
+        }
+
+        .login-nav-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 16px rgba(16, 185, 129, 0.4);
+        }
+
+        .user-pill {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid var(--panel-border);
+            padding: 4px 12px 4px 6px;
+            border-radius: 20px;
+            font-size: 0.825rem;
+            color: #e2e8f0;
+        }
+
+        .user-avatar-mini {
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            background: var(--primary-gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .logout-btn {
+            background: transparent;
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            color: #fca5a5;
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .logout-btn:hover {
+            background: rgba(239, 68, 68, 0.15);
+            color: #ef4444;
+            border-color: #ef4444;
+        }
+
         /* Chat Body */
         .chat-body {
             flex: 1;
@@ -800,6 +886,18 @@
                     <p><span class="status-dot"></span> Powered by Gemini AI</p>
                 </div>
             </div>
+
+            <div class="header-nav-right">
+                <a href="profile.html" class="nav-link-btn" title="View student analytics and test history">
+                    📊 My Profile & Analytics
+                </a>
+                <div class="user-pill" id="indexUserPill" style="display: none;">
+                    <div class="user-avatar-mini" id="indexUserAvatar">S</div>
+                    <span id="indexUserName">Student</span>
+                </div>
+                <button type="button" class="logout-btn" id="indexLogoutBtn" onclick="Auth.logout()" style="display: none;">Logout</button>
+                <a href="login.html" class="login-nav-btn" id="indexLoginBtn">Sign In</a>
+            </div>
         </header>
 
         <!-- Chat Feed -->
@@ -876,6 +974,17 @@
         let currentTopic = "";
         let generatedQuestions = [];
         let currentSessionId = localStorage.getItem('mcq_session_id') ? parseInt(localStorage.getItem('mcq_session_id')) : null;
+
+        // Initialize User Nav and profile state
+        const currentUser = Auth.getUser();
+        if (currentUser) {
+            document.getElementById('indexUserPill').style.display = 'flex';
+            document.getElementById('indexLogoutBtn').style.display = 'block';
+            document.getElementById('indexLoginBtn').style.display = 'none';
+            document.getElementById('indexUserName').textContent = currentUser.name || currentUser.username;
+            document.getElementById('indexUserAvatar').textContent = (currentUser.name || currentUser.username || 'S')[0].toUpperCase();
+            studentNameInput.value = currentUser.name || currentUser.username;
+        }
 
         chatForm.addEventListener('submit', async (e) => {
             e.preventDefault();

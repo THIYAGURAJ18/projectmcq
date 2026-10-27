@@ -1,0 +1,1202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Performance Analytics - MCQ Platform</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-gradient: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #0f172a 100%);
+            --panel-bg: rgba(30, 41, 59, 0.75);
+            --panel-border: rgba(255, 255, 255, 0.1);
+            --primary-gradient: linear-gradient(135deg, #3b82f6 0%, #10b981 100%);
+            --primary-blue: #3b82f6;
+            --accent-green: #10b981;
+            --accent-amber: #f59e0b;
+            --accent-purple: #8b5cf6;
+            --accent-red: #ef4444;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --card-bg: rgba(15, 23, 42, 0.65);
+            --card-hover: rgba(30, 41, 59, 0.9);
+            --shadow-glow: 0 15px 40px -10px rgba(59, 130, 246, 0.25);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background: var(--bg-gradient);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 0 0 60px 0;
+        }
+
+        /* Top Navigation Bar */
+        .navbar {
+            width: 100%;
+            background: rgba(15, 23, 42, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--panel-border);
+            padding: 16px 36px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .brand-logo {
+            width: 38px;
+            height: 38px;
+            border-radius: 12px;
+            background: var(--primary-gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            font-weight: 700;
+            color: #fff;
+            box-shadow: 0 4px 14px rgba(16, 185, 129, 0.3);
+        }
+
+        .brand-text h1 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+
+        .brand-text p {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .nav-item {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            padding: 8px 14px;
+            border-radius: 10px;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .nav-item:hover {
+            color: #fff;
+            background: rgba(255, 255, 255, 0.06);
+        }
+
+        .nav-item.active {
+            color: #fff;
+            background: rgba(59, 130, 246, 0.2);
+            border: 1px solid rgba(59, 130, 246, 0.3);
+        }
+
+        .user-pill {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--panel-border);
+            padding: 6px 14px 6px 8px;
+            border-radius: 30px;
+            font-size: 0.875rem;
+        }
+
+        .user-avatar-mini {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: var(--primary-gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.8rem;
+            color: #fff;
+        }
+
+        .logout-btn {
+            background: transparent;
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            color: #fca5a5;
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-size: 0.825rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .logout-btn:hover {
+            background: rgba(239, 68, 68, 0.15);
+            color: #ef4444;
+            border-color: #ef4444;
+        }
+
+        /* Main Container */
+        .dashboard-content {
+            width: 100%;
+            max-width: 1100px;
+            padding: 32px 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 28px;
+        }
+
+        /* Hero Profile Card */
+        .profile-hero {
+            background: var(--panel-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--panel-border);
+            border-radius: 24px;
+            padding: 32px 36px;
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.4), var(--shadow-glow);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 24px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .profile-hero::before {
+            content: '';
+            position: absolute;
+            top: -60px;
+            right: -60px;
+            width: 220px;
+            height: 220px;
+            background: radial-gradient(circle, rgba(59, 130, 246, 0.25) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .hero-left {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+        }
+
+        .student-avatar {
+            width: 86px;
+            height: 86px;
+            border-radius: 24px;
+            background: var(--primary-gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: #ffffff;
+            box-shadow: 0 8px 30px rgba(16, 185, 129, 0.4);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            flex-shrink: 0;
+        }
+
+        .hero-info h2 {
+            font-size: 1.85rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin-bottom: 4px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .rank-badge {
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 4px 12px;
+            border-radius: 20px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            background: rgba(16, 185, 129, 0.2);
+            color: #34d399;
+            border: 1px solid rgba(16, 185, 129, 0.35);
+        }
+
+        .rank-elite {
+            background: rgba(245, 158, 11, 0.2);
+            color: #fbbf24;
+            border-color: rgba(245, 158, 11, 0.4);
+        }
+
+        .student-meta {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            flex-wrap: wrap;
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 12px;
+        }
+
+        .action-btn-primary {
+            background: var(--primary-gradient);
+            color: #ffffff;
+            border: none;
+            border-radius: 12px;
+            padding: 12px 22px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 16px rgba(16, 185, 129, 0.35);
+            transition: all 0.2s ease;
+        }
+
+        .action-btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 22px rgba(16, 185, 129, 0.45);
+        }
+
+        .action-btn-secondary {
+            background: rgba(255, 255, 255, 0.07);
+            border: 1px solid var(--panel-border);
+            color: #e2e8f0;
+            border-radius: 12px;
+            padding: 12px 18px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .action-btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.12);
+            color: #fff;
+        }
+
+        /* 4 Key Stat Cards */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 18px;
+        }
+
+        .stat-card {
+            background: var(--panel-bg);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--panel-border);
+            border-radius: 20px;
+            padding: 22px 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            transition: transform 0.2s, border-color 0.2s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-3px);
+            border-color: rgba(59, 130, 246, 0.4);
+        }
+
+        .stat-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .stat-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+        }
+
+        .icon-blue { background: rgba(59, 130, 246, 0.15); color: #60a5fa; }
+        .icon-green { background: rgba(16, 185, 129, 0.15); color: #34d399; }
+        .icon-purple { background: rgba(139, 92, 246, 0.15); color: #a78bfa; }
+        .icon-amber { background: rgba(245, 158, 11, 0.15); color: #fbbf24; }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #ffffff;
+            letter-spacing: -0.02em;
+            line-height: 1.1;
+        }
+
+        .stat-footer {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        /* 2-Column Split: Difficulty & Diagnostic Insights */
+        .analytics-columns {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+
+        @media (max-width: 860px) {
+            .analytics-columns {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .section-panel {
+            background: var(--panel-bg);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--panel-border);
+            border-radius: 22px;
+            padding: 26px 28px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .panel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .panel-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Difficulty Bars */
+        .difficulty-group {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .diff-row {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .diff-label-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.875rem;
+            font-weight: 600;
+        }
+
+        .diff-name {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 10px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 6px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .progress-fill {
+            height: 100%;
+            border-radius: 6px;
+            transition: width 1s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .fill-easy { background: linear-gradient(90deg, #10b981, #34d399); }
+        .fill-medium { background: linear-gradient(90deg, #3b82f6, #60a5fa); }
+        .fill-hard { background: linear-gradient(90deg, #8b5cf6, #f43f5e); }
+
+        /* Diagnostic Lists */
+        .diagnostics-container {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .diag-card {
+            background: var(--card-bg);
+            border: 1px solid var(--panel-border);
+            border-radius: 14px;
+            padding: 14px 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .diag-card-title {
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .title-strength { color: #34d399; }
+        .title-improve { color: #fbbf24; }
+        .title-advice { color: #60a5fa; }
+
+        .diag-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .diag-list li {
+            font-size: 0.875rem;
+            color: #e2e8f0;
+            line-height: 1.45;
+            position: relative;
+            padding-left: 18px;
+        }
+
+        .diag-list li::before {
+            content: '•';
+            position: absolute;
+            left: 4px;
+            color: var(--text-muted);
+            font-weight: 700;
+        }
+
+        /* Topic Mastery Section */
+        .topic-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 16px;
+        }
+
+        .topic-card {
+            background: var(--card-bg);
+            border: 1px solid var(--panel-border);
+            border-radius: 16px;
+            padding: 18px 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            transition: all 0.2s;
+        }
+
+        .topic-card:hover {
+            border-color: rgba(59, 130, 246, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .topic-card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+
+        .topic-title {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .mastery-badge {
+            font-size: 0.7rem;
+            font-weight: 700;
+            padding: 3px 8px;
+            border-radius: 12px;
+            text-transform: uppercase;
+        }
+
+        .mastery-master { background: rgba(16, 185, 129, 0.2); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.3); }
+        .mastery-proficient { background: rgba(59, 130, 246, 0.2); color: #60a5fa; border: 1px solid rgba(59, 130, 246, 0.3); }
+        .mastery-needs { background: rgba(245, 158, 11, 0.2); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.3); }
+
+        .topic-stats-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .topic-accuracy-rate {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        /* Test History Table */
+        .history-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 12px;
+        }
+
+        .search-input {
+            background: rgba(15, 23, 42, 0.7);
+            border: 1px solid var(--panel-border);
+            border-radius: 10px;
+            padding: 8px 14px;
+            color: #fff;
+            font-size: 0.85rem;
+            outline: none;
+            width: 240px;
+        }
+
+        .search-input:focus {
+            border-color: var(--primary-blue);
+        }
+
+        .table-responsive {
+            width: 100%;
+            overflow-x: auto;
+            border-radius: 14px;
+            border: 1px solid var(--panel-border);
+        }
+
+        .history-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 0.9rem;
+        }
+
+        .history-table th {
+            background: rgba(15, 23, 42, 0.9);
+            padding: 14px 18px;
+            color: var(--text-muted);
+            font-weight: 600;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            border-bottom: 1px solid var(--panel-border);
+        }
+
+        .history-table td {
+            padding: 14px 18px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            color: #e2e8f0;
+        }
+
+        .history-table tr:hover td {
+            background: rgba(255, 255, 255, 0.03);
+        }
+
+        .score-pill {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+
+        .score-high { background: rgba(16, 185, 129, 0.2); color: #34d399; }
+        .score-med { background: rgba(245, 158, 11, 0.2); color: #fbbf24; }
+        .score-low { background: rgba(239, 68, 68, 0.2); color: #f87171; }
+
+        .btn-review {
+            background: rgba(59, 130, 246, 0.2);
+            border: 1px solid rgba(59, 130, 246, 0.4);
+            color: #93c5fd;
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.2s;
+            cursor: pointer;
+            display: inline-block;
+        }
+
+        .btn-review:hover {
+            background: var(--primary-blue);
+            color: #ffffff;
+        }
+
+        /* Empty State */
+        .empty-history {
+            text-align: center;
+            padding: 48px 24px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .empty-icon {
+            font-size: 3.5rem;
+            opacity: 0.8;
+        }
+
+        .empty-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .empty-desc {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            max-width: 400px;
+            line-height: 1.5;
+        }
+
+        /* Loading Skeleton */
+        .loading-screen {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 80px 20px;
+            gap: 16px;
+        }
+
+        .spinner-large {
+            width: 44px;
+            height: 44px;
+            border: 4px solid rgba(255, 255, 255, 0.1);
+            border-top: 4px solid var(--primary-blue);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- TOP NAVIGATION -->
+    <header class="navbar">
+        <a href="index.html" class="nav-brand">
+            <div class="brand-logo">🎓</div>
+            <div class="brand-text">
+                <h1>AI MCQ Platform</h1>
+                <p>Adaptive Assessment & Diagnostics</p>
+            </div>
+        </a>
+
+        <nav class="nav-links">
+            <a href="index.html" class="nav-item">📝 Take Test</a>
+            <a href="profile.html" class="nav-item active">📊 Profile & Analytics</a>
+            <div class="user-pill" id="navUserPill">
+                <div class="user-avatar-mini" id="navUserAvatar">S</div>
+                <span id="navUserName">Student</span>
+            </div>
+            <button class="logout-btn" onclick="Auth.logout()" title="Sign out">Logout</button>
+        </nav>
+    </header>
+
+    <!-- MAIN DASHBOARD CONTENT -->
+    <main class="dashboard-content">
+
+        <!-- Loading State -->
+        <div id="loadingState" class="loading-screen">
+            <div class="spinner-large"></div>
+            <p style="color: var(--text-muted); font-size: 0.95rem;">Analyzing performance records...</p>
+        </div>
+
+        <!-- Dashboard Body (shown when loaded) -->
+        <div id="dashboardBody" style="display: none; display: flex; flex-direction: column; gap: 28px;">
+
+            <!-- HERO PROFILE CARD -->
+            <section class="profile-hero">
+                <div class="hero-left">
+                    <div class="student-avatar" id="heroAvatar">A</div>
+                    <div class="hero-info">
+                        <h2>
+                            <span id="heroStudentName">Student Name</span>
+                            <span class="rank-badge" id="heroRankBadge">Elite Scholar</span>
+                        </h2>
+                        <div class="student-meta">
+                            <span class="meta-item">👤 <strong id="heroUsername">@student</strong></span>
+                            <span class="meta-item">✉️ <span id="heroEmail">student@edu.com</span></span>
+                            <span class="meta-item">📅 Joined <span id="heroMemberDate">Today</span></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hero-actions">
+                    <a href="index.html" class="action-btn-primary">
+                        <span>⚡ Generate New Test</span>
+                    </a>
+                    <button class="action-btn-secondary" onclick="loadAnalytics()">
+                        🔄 Refresh
+                    </button>
+                </div>
+            </section>
+
+            <!-- 4 KEY KPI STAT CARDS -->
+            <section class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-card-header">
+                        <span>TOTAL TESTS</span>
+                        <div class="stat-icon icon-blue">🎯</div>
+                    </div>
+                    <div class="stat-value" id="kpiTotalTests">0</div>
+                    <div class="stat-footer">
+                        <span id="kpiCompletedTests">0 completed</span>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-card-header">
+                        <span>OVERALL ACCURACY</span>
+                        <div class="stat-icon icon-green">📈</div>
+                    </div>
+                    <div class="stat-value" id="kpiAccuracy">0%</div>
+                    <div class="stat-footer">
+                        <span>Across all topics & exams</span>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-card-header">
+                        <span>QUESTIONS MASTERED</span>
+                        <div class="stat-icon icon-purple">🏆</div>
+                    </div>
+                    <div class="stat-value" id="kpiTotalCorrect">0</div>
+                    <div class="stat-footer">
+                        <span id="kpiAttemptedQuestions">out of 0 attempted</span>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-card-header">
+                        <span>AVG SCORE / TEST</span>
+                        <div class="stat-icon icon-amber">⚡</div>
+                    </div>
+                    <div class="stat-value" id="kpiAvgScore">0.0</div>
+                    <div class="stat-footer">
+                        <span>Mean correct answers</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2-COLUMN SPLIT: DIFFICULTY ACCURACY & DIAGNOSTIC INSIGHTS -->
+            <section class="analytics-columns">
+                
+                <!-- Performance by Difficulty -->
+                <div class="section-panel">
+                    <div class="panel-header">
+                        <h3 class="panel-title">📊 Accuracy by Difficulty</h3>
+                    </div>
+
+                    <div class="difficulty-group">
+                        <!-- Easy -->
+                        <div class="diff-row">
+                            <div class="diff-label-row">
+                                <span class="diff-name">🟢 Easy Questions</span>
+                                <span id="diffEasyPct">0% (0/0)</span>
+                            </div>
+                            <div class="progress-track">
+                                <div class="progress-fill fill-easy" id="diffEasyBar" style="width: 0%;"></div>
+                            </div>
+                        </div>
+
+                        <!-- Medium -->
+                        <div class="diff-row">
+                            <div class="diff-label-row">
+                                <span class="diff-name">🔵 Medium Questions</span>
+                                <span id="diffMedPct">0% (0/0)</span>
+                            </div>
+                            <div class="progress-track">
+                                <div class="progress-fill fill-medium" id="diffMedBar" style="width: 0%;"></div>
+                            </div>
+                        </div>
+
+                        <!-- Hard -->
+                        <div class="diff-row">
+                            <div class="diff-label-row">
+                                <span class="diff-name">🟣 Hard Questions</span>
+                                <span id="diffHardPct">0% (0/0)</span>
+                            </div>
+                            <div class="progress-track">
+                                <div class="progress-fill fill-hard" id="diffHardBar" style="width: 0%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- AI Diagnostic Insights -->
+                <div class="section-panel">
+                    <div class="panel-header">
+                        <h3 class="panel-title">💡 Performance Diagnostics</h3>
+                    </div>
+
+                    <div class="diagnostics-container">
+                        <!-- Strengths -->
+                        <div class="diag-card">
+                            <div class="diag-card-title title-strength">
+                                <span>🌟 Key Strengths</span>
+                            </div>
+                            <ul class="diag-list" id="strengthsList">
+                                <li>Analyzing performance data...</li>
+                            </ul>
+                        </div>
+
+                        <!-- Weaknesses / Focus Areas -->
+                        <div class="diag-card" id="weaknessCard">
+                            <div class="diag-card-title title-improve">
+                                <span>⚠️ Areas to Reinforce</span>
+                            </div>
+                            <ul class="diag-list" id="weaknessesList">
+                                <li>No major weaknesses detected yet!</li>
+                            </ul>
+                        </div>
+
+                        <!-- Actionable Advice -->
+                        <div class="diag-card">
+                            <div class="diag-card-title title-advice">
+                                <span>🎯 Personalized Next Step</span>
+                            </div>
+                            <ul class="diag-list" id="adviceList">
+                                <li>Complete assessments to unlock recommendations.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- TOPIC MASTERY BREAKDOWN -->
+            <section class="section-panel">
+                <div class="panel-header">
+                    <h3 class="panel-title">📚 Topic Mastery & Breakdown</h3>
+                </div>
+
+                <div class="topic-grid" id="topicsContainer">
+                    <!-- Populated dynamically -->
+                </div>
+            </section>
+
+            <!-- EXAMINATION HISTORY TABLE -->
+            <section class="section-panel">
+                <div class="panel-header">
+                    <h3 class="panel-title">🕒 Test History & Detailed Reviews</h3>
+                </div>
+
+                <div class="history-controls">
+                    <input 
+                        type="text" 
+                        class="search-input" 
+                        id="historySearch" 
+                        placeholder="🔍 Filter by topic..." 
+                        oninput="filterHistory()"
+                    >
+                    <span style="font-size: 0.85rem; color: var(--text-muted);" id="historyCountLabel">0 tests recorded</span>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="history-table">
+                        <thead>
+                            <tr>
+                                <th>Date & Time</th>
+                                <th>Topic</th>
+                                <th>Score</th>
+                                <th>Accuracy</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="historyTableBody">
+                            <!-- Populated dynamically -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="empty-history" id="emptyHistoryState" style="display: none;">
+                    <div class="empty-icon">📝</div>
+                    <h4 class="empty-title">No Test History Yet</h4>
+                    <p class="empty-desc">You haven't completed any MCQ tests yet. Launch an AI-generated quiz now to evaluate your skills and view detailed analytics!</p>
+                    <a href="index.html" class="action-btn-primary" style="margin-top: 8px;">🚀 Take Your First Test</a>
+                </div>
+            </section>
+
+        </div>
+
+    </main>
+
+    <script src="js/api.js"></script>
+    <script>
+        let currentAnalyticsData = null;
+
+        document.addEventListener("DOMContentLoaded", () => {
+            // Check auth
+            const user = Auth.requireAuth();
+            if (!user) return;
+
+            // Render Nav user
+            document.getElementById('navUserName').textContent = user.name || user.username;
+            document.getElementById('navUserAvatar').textContent = (user.name || user.username || 'S')[0].toUpperCase();
+
+            loadAnalytics();
+        });
+
+        async function loadAnalytics() {
+            const user = Auth.getUser();
+            const identifier = user ? (user.username || user.name) : 'Student';
+
+            const loadingState = document.getElementById('loadingState');
+            const dashboardBody = document.getElementById('dashboardBody');
+
+            loadingState.style.display = 'flex';
+            dashboardBody.style.display = 'none';
+
+            try {
+                const data = await Auth.getAnalytics(identifier);
+                currentAnalyticsData = data;
+                renderDashboard(data);
+                loadingState.style.display = 'none';
+                dashboardBody.style.display = 'flex';
+            } catch (err) {
+                console.error("Error loading analytics:", err);
+                loadingState.innerHTML = `
+                    <div style="text-align: center; color: #f87171;">
+                        <p style="font-size: 1.1rem; font-weight: 600; margin-bottom: 8px;">Failed to load analytics</p>
+                        <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 16px;">${err.message}</p>
+                        <button class="action-btn-primary" onclick="loadAnalytics()">Try Again</button>
+                    </div>
+                `;
+            }
+        }
+
+        function renderDashboard(data) {
+            // Profile Hero
+            const name = data.studentName || 'Student';
+            document.getElementById('heroStudentName').textContent = name;
+            document.getElementById('heroAvatar').textContent = name[0].toUpperCase();
+            document.getElementById('heroUsername').textContent = `@${data.username || 'student'}`;
+            document.getElementById('heroEmail').textContent = data.email || 'student@edu.com';
+
+            // Member date
+            if (data.memberSince) {
+                const dateObj = new Date(data.memberSince);
+                document.getElementById('heroMemberDate').textContent = dateObj.toLocaleDateString(undefined, {
+                    month: 'short', day: 'numeric', year: 'numeric'
+                });
+            }
+
+            // Rank Badge
+            const rankBadge = document.getElementById('heroRankBadge');
+            rankBadge.textContent = data.rankTier || 'Rising Talent';
+            if (data.rankTier === 'ELITE SCHOLAR') {
+                rankBadge.className = 'rank-badge rank-elite';
+            } else {
+                rankBadge.className = 'rank-badge';
+            }
+
+            // KPIs
+            document.getElementById('kpiTotalTests').textContent = data.totalTests || 0;
+            document.getElementById('kpiCompletedTests').textContent = `${data.completedTests || 0} completed`;
+            document.getElementById('kpiAccuracy').textContent = `${data.overallAccuracyPercentage || 0}%`;
+            document.getElementById('kpiTotalCorrect').textContent = data.totalCorrectAnswers || 0;
+            document.getElementById('kpiAttemptedQuestions').textContent = `out of ${data.totalQuestionsAttempted || 0} attempted`;
+            document.getElementById('kpiAvgScore').textContent = data.averageScorePerTest || '0.0';
+
+            // Difficulties
+            const easyPct = data.easyAccuracy || 0;
+            document.getElementById('diffEasyPct').textContent = `${easyPct}% (${data.easyCorrect || 0}/${data.easyTotal || 0})`;
+            document.getElementById('diffEasyBar').style.width = `${Math.min(easyPct, 100)}%`;
+
+            const medPct = data.mediumAccuracy || 0;
+            document.getElementById('diffMedPct').textContent = `${medPct}% (${data.mediumCorrect || 0}/${data.mediumTotal || 0})`;
+            document.getElementById('diffMedBar').style.width = `${Math.min(medPct, 100)}%`;
+
+            const hardPct = data.hardAccuracy || 0;
+            document.getElementById('diffHardPct').textContent = `${hardPct}% (${data.hardCorrect || 0}/${data.hardTotal || 0})`;
+            document.getElementById('diffHardBar').style.width = `${Math.min(hardPct, 100)}%`;
+
+            // Diagnostic lists
+            renderList('strengthsList', data.strengths, '🌟 Good foundation! Take more tests to pinpoint your core strengths.');
+            renderList('weaknessesList', data.weaknesses, '🎉 No persistent weak topics or difficulty gaps identified.');
+            renderList('adviceList', data.recommendations, '⚡ Complete 10-question practice tests across varied subjects.');
+
+            // Topic Mastery
+            renderTopics(data.topicBreakdown || []);
+
+            // Test History
+            renderHistoryTable(data.testHistory || []);
+        }
+
+        function renderList(elementId, items, emptyText) {
+            const list = document.getElementById(elementId);
+            list.innerHTML = '';
+            if (!items || items.length === 0) {
+                const li = document.createElement('li');
+                li.textContent = emptyText;
+                list.appendChild(li);
+                return;
+            }
+            items.forEach(item => {
+                const li = document.createElement('li');
+                li.textContent = item;
+                list.appendChild(li);
+            });
+        }
+
+        function renderTopics(topics) {
+            const container = document.getElementById('topicsContainer');
+            container.innerHTML = '';
+
+            if (topics.length === 0) {
+                container.innerHTML = `
+                    <div style="grid-column: 1/-1; text-align: center; color: var(--text-muted); padding: 24px;">
+                        No topic performance records yet. Generate a test on any subject to populate topic mastery!
+                    </div>
+                `;
+                return;
+            }
+
+            topics.forEach(tp => {
+                const card = document.createElement('div');
+                card.className = 'topic-card';
+
+                let badgeClass = 'mastery-needs';
+                let badgeLabel = 'Needs Work';
+                if (tp.masteryLevel === 'MASTER') {
+                    badgeClass = 'mastery-master';
+                    badgeLabel = 'Master';
+                } else if (tp.masteryLevel === 'PROFICIENT') {
+                    badgeClass = 'mastery-proficient';
+                    badgeLabel = 'Proficient';
+                }
+
+                card.innerHTML = `
+                    <div class="topic-card-top">
+                        <div class="topic-title">${escapeHtml(tp.topic)}</div>
+                        <span class="mastery-badge ${badgeClass}">${badgeLabel}</span>
+                    </div>
+                    <div class="topic-stats-row">
+                        <span>${tp.testsTaken} test(s) • ${tp.totalQuestions} questions</span>
+                        <span class="topic-accuracy-rate">${tp.accuracyPercentage}%</span>
+                    </div>
+                    <div class="progress-track">
+                        <div class="progress-fill fill-easy" style="width: ${Math.min(tp.accuracyPercentage, 100)}%;"></div>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function renderHistoryTable(history) {
+            const tbody = document.getElementById('historyTableBody');
+            const emptyState = document.getElementById('emptyHistoryState');
+            const countLabel = document.getElementById('historyCountLabel');
+            tbody.innerHTML = '';
+
+            countLabel.textContent = `${history.length} test(s) recorded`;
+
+            if (history.length === 0) {
+                tbody.parentElement.style.display = 'none';
+                emptyState.style.display = 'flex';
+                return;
+            }
+
+            tbody.parentElement.style.display = 'table';
+            emptyState.style.display = 'none';
+
+            history.forEach(item => {
+                const tr = document.createElement('tr');
+
+                // Format date
+                const dateStr = item.startTime ? new Date(item.startTime).toLocaleString(undefined, {
+                    month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit'
+                }) : 'N/A';
+
+                // Score pill
+                const pct = item.percentage || 0;
+                let pillClass = 'score-low';
+                if (pct >= 80) pillClass = 'score-high';
+                else if (pct >= 60) pillClass = 'score-med';
+
+                tr.innerHTML = `
+                    <td>${dateStr}</td>
+                    <td><strong>${escapeHtml(item.topic || 'General')}</strong></td>
+                    <td>${item.score || 0} / ${item.totalQuestions || 0}</td>
+                    <td><span class="score-pill ${pillClass}">${pct}%</span></td>
+                    <td><span style="font-size: 0.8rem; color: ${item.status === 'COMPLETED' ? '#34d399' : '#fbbf24'};">${item.status || 'COMPLETED'}</span></td>
+                    <td>
+                        <a href="results.html?sessionId=${item.sessionId}" class="btn-review">
+                            View Results ➔
+                        </a>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function filterHistory() {
+            if (!currentAnalyticsData || !currentAnalyticsData.testHistory) return;
+            const query = document.getElementById('historySearch').value.toLowerCase().trim();
+            const filtered = currentAnalyticsData.testHistory.filter(item => {
+                return (item.topic || '').toLowerCase().includes(query);
+            });
+            renderHistoryTable(filtered);
+        }
+
+        function escapeHtml(text) {
+            if (!text) return '';
+            return text
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+    </script>
+</body>
+</html>
