@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Examination Results - MCQ Platform</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-gradient: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #0f172a 100%);
+            --panel-bg: rgba(30, 41, 59, 0.75);
+            --panel-border: rgba(255, 255, 255, 0.1);
+            --primary-gradient: linear-gradient(135deg, #3b82f6 0%, #10b981 100%);
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --accent-green: #10b981;
+            --accent-blue: #3b82f6;
+            --accent-purple: #8b5cf6;
+            --card-bg: rgba(15, 23, 42, 0.6);
+            --shadow-glow: 0 15px 35px -5px rgba(59, 130, 246, 0.3);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background: var(--bg-gradient);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 24px;
+        }
+
+        .results-card {
+            width: 100%;
+            max-width: 680px;
+            background: var(--panel-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--panel-border);
+            border-radius: 24px;
+            padding: 40px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            animation: fadeIn 0.4s ease-out forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .header-title {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        .header-title h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin-bottom: 6px;
+        }
+
+        .header-title p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* Circular Progress Indicator */
+        .gauge-container {
+            position: relative;
+            width: 180px;
+            height: 180px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 12px 0 24px 0;
+        }
+
+        .gauge-svg {
+            width: 180px;
+            height: 180px;
+            transform: rotate(-90deg);
+        }
+
+        .gauge-bg {
+            fill: none;
+            stroke: rgba(255, 255, 255, 0.08);
+            stroke-width: 14;
+        }
+
+        .gauge-fill {
+            fill: none;
+            stroke: url(#scoreGradient);
+            stroke-width: 14;
+            stroke-linecap: round;
+            stroke-dasharray: 440;
+            stroke-dashoffset: 440;
+            transition: stroke-dashoffset 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .gauge-text {
+            position: absolute;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .percentage-num {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: #ffffff;
+            line-height: 1;
+        }
+
+        .score-ratio {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        /* Summary Stats Cards */
+        .summary-banner {
+            width: 100%;
+            background: var(--card-bg);
+            border: 1px solid var(--panel-border);
+            border-radius: 16px;
+            padding: 16px 24px;
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 28px;
+            text-align: center;
+        }
+
+        .stat-box h3 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #ffffff;
+        }
+
+        .stat-box p {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        /* Difficulty Breakdown */
+        .breakdown-section {
+            width: 100%;
+            margin-bottom: 32px;
+        }
+
+        .section-heading {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 16px;
+            color: #e2e8f0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .diff-row {
+            background: rgba(30, 41, 59, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 12px;
+            padding: 14px 18px;
+            margin-bottom: 12px;
+        }
+
+        .diff-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+        }
+
+        .diff-name {
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 0.05em;
+        }
+
+        .name-easy { color: #34d399; }
+        .name-medium { color: #fbbf24; }
+        .name-hard { color: #f87171; }
+
+        .diff-count {
+            font-weight: 600;
+            color: #f1f5f9;
+        }
+
+        .diff-track {
+            height: 6px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .diff-bar {
+            height: 100%;
+            width: 0%;
+            border-radius: 3px;
+            transition: width 1s ease-out;
+        }
+
+        .bar-easy { background-color: #34d399; }
+        .bar-medium { background-color: #fbbf24; }
+        .bar-hard { background-color: #f87171; }
+
+        /* Action Button */
+        .btn-restart {
+            background: var(--primary-gradient);
+            color: #ffffff;
+            border: none;
+            padding: 16px 36px;
+            font-size: 1.05rem;
+            font-weight: 600;
+            border-radius: 30px;
+            cursor: pointer;
+            text-decoration: none;
+            box-shadow: var(--shadow-glow);
+            transition: all 0.25s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-restart:hover {
+            transform: translateY(-3deg) scale(1.02);
+            box-shadow: 0 15px 35px -5px rgba(16, 185, 129, 0.4);
+        }
+
+        /* Error Box */
+        .error-message {
+            background: rgba(239, 68, 68, 0.15);
+            border: 1px solid rgba(239, 68, 68, 0.4);
+            color: #f87171;
+            padding: 16px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            text-align: center;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="results-card">
+        <!-- Title -->
+        <div class="header-title">
+            <h1 id="topicName">Examination Results</h1>
+            <p>Candidate: <strong id="studentName">Student</strong></p>
+        </div>
+
+        <div id="errorBox" class="error-message" style="display: none;"></div>
+
+        <!-- SVG Circular Progress Bar -->
+        <div class="gauge-container">
+            <svg class="gauge-svg" viewBox="0 0 160 160">
+                <defs>
+                    <linearGradient id="scoreGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#3b82f6" />
+                        <stop offset="100%" stop-color="#10b981" />
+                    </linearGradient>
+                </defs>
+                <circle class="gauge-bg" cx="80" cy="80" r="70" />
+                <circle id="gaugeFill" class="gauge-fill" cx="80" cy="80" r="70" />
+            </svg>
+            <div class="gauge-text">
+                <span class="percentage-num" id="percentageText">0%</span>
+                <span class="score-ratio" id="scoreRatioText">0 / 0</span>
+            </div>
+        </div>
+
+        <!-- Summary Banner -->
+        <div class="summary-banner">
+            <div class="stat-box">
+                <h3 id="totalScoreText">0</h3>
+                <p>Score</p>
+            </div>
+            <div class="stat-box">
+                <h3 id="totalQuestionsText">0</h3>
+                <p>Questions</p>
+            </div>
+            <div class="stat-box">
+                <h3 id="statusText">COMPLETED</h3>
+                <p>Status</p>
+            </div>
+        </div>
+
+        <!-- Difficulty Breakdown -->
+        <div class="breakdown-section">
+            <h2 class="section-heading">📊 Performance by Difficulty</h2>
+            
+            <!-- Easy -->
+            <div class="diff-row">
+                <div class="diff-meta">
+                    <span class="diff-name name-easy">Easy Questions</span>
+                    <span class="diff-count" id="easyCountText">0 / 0</span>
+                </div>
+                <div class="diff-track">
+                    <div class="diff-bar bar-easy" id="easyBar"></div>
+                </div>
+            </div>
+
+            <!-- Medium -->
+            <div class="diff-row">
+                <div class="diff-meta">
+                    <span class="diff-name name-medium">Medium Questions</span>
+                    <span class="diff-count" id="mediumCountText">0 / 0</span>
+                </div>
+                <div class="diff-track">
+                    <div class="diff-bar bar-medium" id="mediumBar"></div>
+                </div>
+            </div>
+
+            <!-- Hard -->
+            <div class="diff-row">
+                <div class="diff-meta">
+                    <span class="diff-name name-hard">Hard Questions</span>
+                    <span class="diff-count" id="hardCountText">0 / 0</span>
+                </div>
+                <div class="diff-track">
+                    <div class="diff-bar bar-hard" id="hardBar"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Action Button -->
+        <a href="index.html" class="btn-restart">
+            🔄 Take Another Test
+        </a>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        let sessionId = urlParams.get('sessionId');
+
+        if (!sessionId) {
+            sessionId = localStorage.getItem('mcq_session_id');
+        }
+
+        async function loadResults() {
+            if (!sessionId) {
+                showError("No valid test session ID found.");
+                return;
+            }
+
+            try {
+                // Call GET /api/test/results/{sessionId}
+                const res = await fetch(`${BASE_URL}/test/results/${sessionId}`);
+                if (!res.ok) {
+                    throw new Error(`Server returned HTTP ${res.status}`);
+                }
+
+                const data = await res.json();
+                renderResults(data);
+
+            } catch (err) {
+                console.error("Error loading test results:", err);
+                
+                // Fallback to local storage if API call fails
+                const cachedResult = localStorage.getItem('mcq_final_result');
+                if (cachedResult) {
+                    renderResults(JSON.parse(cachedResult));
+                } else {
+                    showError("Could not retrieve test results. Ensure your Spring Boot backend is running.");
+                }
+            }
+        }
+
+        function renderResults(data) {
+            const topic = data.topic || localStorage.getItem('mcq_topic') || 'MCQ Examination';
+            const student = data.studentName || localStorage.getItem('mcq_student_name') || 'Student';
+            const score = data.score || 0;
+            const total = data.totalQuestions || 0;
+            const pct = data.percentage !== undefined ? data.percentage : (total > 0 ? Math.round((score / total) * 100) : 0);
+
+            document.getElementById('topicName').innerText = `${topic} Results`;
+            document.getElementById('studentName').innerText = student;
+            document.getElementById('percentageText').innerText = `${pct}%`;
+            document.getElementById('scoreRatioText').innerText = `${score} / ${total}`;
+            document.getElementById('totalScoreText').innerText = score;
+            document.getElementById('totalQuestionsText').innerText = total;
+            document.getElementById('statusText').innerText = data.status || 'COMPLETED';
+
+            // SVG Circular Gauge update (circumference = 440)
+            const gaugeFill = document.getElementById('gaugeFill');
+            const strokeDashoffset = 440 - (440 * (pct / 100));
+            setTimeout(() => {
+                gaugeFill.style.strokeDashoffset = strokeDashoffset;
+            }, 100);
+
+            // Difficulty Breakdown
+            const easyCorrect = data.easyCorrect || 0;
+            const easyTotal = data.easyTotal || 0;
+            const easyPct = easyTotal > 0 ? Math.round((easyCorrect / easyTotal) * 100) : 0;
+            document.getElementById('easyCountText').innerText = `${easyCorrect} / ${easyTotal}`;
+            setTimeout(() => document.getElementById('easyBar').style.width = `${easyPct}%`, 200);
+
+            const mediumCorrect = data.mediumCorrect || 0;
+            const mediumTotal = data.mediumTotal || 0;
+            const mediumPct = mediumTotal > 0 ? Math.round((mediumCorrect / mediumTotal) * 100) : 0;
+            document.getElementById('mediumCountText').innerText = `${mediumCorrect} / ${mediumTotal}`;
+            setTimeout(() => document.getElementById('mediumBar').style.width = `${mediumPct}%`, 300);
+
+            const hardCorrect = data.hardCorrect || 0;
+            const hardTotal = data.hardTotal || 0;
+            const hardPct = hardTotal > 0 ? Math.round((hardCorrect / hardTotal) * 100) : 0;
+            document.getElementById('hardCountText').innerText = `${hardCorrect} / ${hardTotal}`;
+            setTimeout(() => document.getElementById('hardBar').style.width = `${hardPct}%`, 400);
+        }
+
+        function showError(msg) {
+            const box = document.getElementById('errorBox');
+            box.style.display = 'block';
+            box.innerText = `⚠️ ${msg}`;
+        }
+
+        window.addEventListener('DOMContentLoaded', loadResults);
+    </script>
+</body>
+</html>
