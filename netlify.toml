@@ -1,0 +1,4 @@
+# Publish only the static frontend. Without this, Netlify publishes the whole
+# repository: "/" has no index.html, and the backend source and config are served.
+[build]
+  publish = "mcq-platform-frontend"
